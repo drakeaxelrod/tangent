@@ -51,6 +51,12 @@
             harfbuzz
             pango
 
+            # protobuf compiler for prost-build
+            protobuf
+
+            # BLE runtime support
+            bluez
+
             # for commands
             just
 

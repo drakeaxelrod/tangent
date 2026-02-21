@@ -1,6 +1,7 @@
 mod pal;
 mod engine;
 mod hid;
+mod studio;
 
 use std::sync::Mutex;
 use tokio::sync::mpsc;

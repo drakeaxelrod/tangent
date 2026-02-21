@@ -5,6 +5,7 @@ edition = "2021"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
+prost-build = "0.13"
 
 [dependencies]
 tauri = { version = "2", features = ["tray-icon", "devtools"] }
@@ -14,6 +15,11 @@ tokio = { version = "1", features = ["full"] }
 evdev = { version = "0.12", features = ["tokio"] }
 log = "0.4"
 env_logger = "0.11"
+btleplug = "0.11"
+uuid = { version = "1", features = ["v4"] }
+prost = "0.13"
+thiserror = "2"
+futures = "0.3"
 
 [profile.dev]
 incremental = true
