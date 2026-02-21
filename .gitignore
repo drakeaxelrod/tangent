@@ -28,3 +28,4 @@ src-tauri/target/
 
 # Nix
 result
+.direnv/
