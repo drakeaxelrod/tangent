@@ -20,19 +20,19 @@ export function TitleBar() {
           onClick={() => appWindow.minimize()}
           className="inline-flex items-center justify-center w-10 h-full hover:bg-zinc-700 transition-colors"
         >
-          <Minus className="w-3.5 h-3.5 text-zinc-400" />
+          <Minus size={14} strokeWidth={1.5} color="#a1a1aa" />
         </button>
         <button
           onClick={() => appWindow.toggleMaximize()}
           className="inline-flex items-center justify-center w-10 h-full hover:bg-zinc-700 transition-colors"
         >
-          <Square className="w-3 h-3 text-zinc-400" />
+          <Square size={12} strokeWidth={1.5} color="#a1a1aa" />
         </button>
         <button
           onClick={() => appWindow.close()}
           className="inline-flex items-center justify-center w-10 h-full hover:bg-red-600 transition-colors"
         >
-          <X className="w-3.5 h-3.5 text-zinc-400" />
+          <X size={14} strokeWidth={1.5} color="#a1a1aa" />
         </button>
       </div>
     </div>
