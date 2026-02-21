@@ -1,3 +1,5 @@
+pub mod framing;
+
 pub mod proto {
     pub mod zmk {
         pub mod studio {
