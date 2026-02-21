@@ -1,4 +1,5 @@
 pub mod framing;
+pub mod rpc;
 pub mod transport;
 
 pub mod proto {
