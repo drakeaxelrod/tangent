@@ -9,8 +9,8 @@ export function TitleBar() {
       data-tauri-drag-region
       className="h-8 flex items-center justify-between bg-zinc-900 select-none"
     >
-      <div data-tauri-drag-region className="flex items-center gap-2 px-3">
-        <span data-tauri-drag-region className="text-xs font-semibold text-zinc-400 tracking-wide">
+      <div data-tauri-drag-region className="flex items-center gap-2 px-4">
+        <span data-tauri-drag-region className="text-sm font-semibold text-zinc-400 tracking-wide">
           TANGENT
         </span>
       </div>
@@ -20,19 +20,19 @@ export function TitleBar() {
           onClick={() => appWindow.minimize()}
           className="inline-flex items-center justify-center w-10 h-full hover:bg-zinc-700 transition-colors"
         >
-          <Minus size={14} strokeWidth={1.5} color="#a1a1aa" />
+          <Minus className="w-4 h-4 text-zinc-400" />
         </button>
         <button
           onClick={() => appWindow.toggleMaximize()}
           className="inline-flex items-center justify-center w-10 h-full hover:bg-zinc-700 transition-colors"
         >
-          <Square size={12} strokeWidth={1.5} color="#a1a1aa" />
+          <Square className="w-3.5 h-3.5 text-zinc-400" />
         </button>
         <button
           onClick={() => appWindow.close()}
           className="inline-flex items-center justify-center w-10 h-full hover:bg-red-600 transition-colors"
         >
-          <X size={14} strokeWidth={1.5} color="#a1a1aa" />
+          <X className="w-4 h-4 text-zinc-400" />
         </button>
       </div>
     </div>

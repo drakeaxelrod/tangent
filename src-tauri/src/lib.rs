@@ -3,7 +3,6 @@ mod engine;
 mod hid;
 
 use std::sync::Mutex;
-use tauri::Manager;
 use tokio::sync::mpsc;
 
 use pal::types::*;
@@ -58,7 +57,7 @@ pub fn run() {
             // HID disabled by default in dev (needs root for uinput)
             let hid_enabled = std::env::var("TANGENT_HID").unwrap_or_default() == "1";
 
-            tokio::spawn(async move {
+            tauri::async_runtime::spawn(async move {
                 engine::processor::run_engine_loop(app_handle, rx, hid_enabled).await;
             });
 

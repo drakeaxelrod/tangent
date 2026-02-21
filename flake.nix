@@ -51,6 +51,9 @@
             harfbuzz
             pango
 
+            # for commands
+            just
+
             # for quick commands
             python3
           ];

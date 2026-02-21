@@ -33,9 +33,13 @@
 }
 
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'LilexNerdFont Mono';
   --font-mono: 'LilexNerdFont Mono', ui-monospace, monospace;
 }
+
+/* #root {
+
+} */
 
 body {
   font-family: var(--font-sans);
