@@ -1,0 +1,12 @@
+{
+  "folders": [
+    {
+      "name": "Tangent App",
+      "path": "."
+    },
+    {
+      "name": "Totem Tangent Firmware Configs",
+      "path": "../tangent-totem"
+    }
+  ]
+}

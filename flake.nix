@@ -26,6 +26,7 @@
           dbus
           openssl
           librsvg
+          libayatana-appindicator
         ];
 
       in {
@@ -59,6 +60,9 @@
 
             # for commands
             just
+
+            # System tray support
+            libayatana-appindicator
 
             # for quick commands
             python3

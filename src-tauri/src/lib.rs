@@ -7,7 +7,13 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tokio::sync::mpsc;
 
-use tauri::Emitter;
+use tauri::image::Image;
+use tauri::menu::{Menu, MenuItem};
+use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
+use tauri::{Emitter, Manager, WebviewUrl};
+use tauri_plugin_global_shortcut::{
+    Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState,
+};
 
 use pal::types::*;
 use pal::mock::MockAdapter;
@@ -330,6 +336,54 @@ fn spawn_notification_forwarder(
 }
 
 // ---------------------------------------------------------------------------
+// Overlay helpers
+// ---------------------------------------------------------------------------
+
+fn toggle_overlay(app: &tauri::AppHandle) {
+    if let Some(overlay) = app.get_webview_window("overlay") {
+        if overlay.is_visible().unwrap_or(false) {
+            let _ = overlay.hide();
+        } else {
+            let _ = overlay.show();
+            let _ = overlay.set_focus();
+        }
+    } else {
+        let builder = tauri::WebviewWindowBuilder::new(
+            app,
+            "overlay",
+            WebviewUrl::App("index.html".into()),
+        )
+        .title("Tangent Overlay")
+        .inner_size(650.0, 300.0)
+        .always_on_top(true)
+        .transparent(true)
+        .decorations(false)
+        .skip_taskbar(true)
+        .resizable(true)
+        .shadow(false);
+
+        match builder.build() {
+            Ok(_) => log::info!("Overlay window created"),
+            Err(e) => log::error!("Failed to create overlay window: {}", e),
+        }
+    }
+}
+
+#[tauri::command]
+fn toggle_overlay_window(app: tauri::AppHandle) {
+    toggle_overlay(&app);
+}
+
+#[tauri::command]
+fn show_editor_window(app: tauri::AppHandle) {
+    if let Some(w) = app.get_webview_window("main") {
+        let _ = w.show();
+        let _ = w.unminimize();
+        let _ = w.set_focus();
+    }
+}
+
+// ---------------------------------------------------------------------------
 // App entry point
 // ---------------------------------------------------------------------------
 
@@ -359,17 +413,94 @@ pub fn run() {
             studio_discard_changes,
             studio_get_physical_layouts,
             studio_list_behaviors,
+            toggle_overlay_window,
+            show_editor_window,
         ])
+        .plugin(
+            tauri_plugin_global_shortcut::Builder::new()
+                .with_handler(|app, shortcut, event| {
+                    if event.state() == ShortcutState::Pressed {
+                        let overlay_shortcut = Shortcut::new(
+                            Some(Modifiers::CONTROL | Modifiers::SHIFT),
+                            Code::KeyT,
+                        );
+                        if shortcut == &overlay_shortcut {
+                            toggle_overlay(app);
+                        }
+                    }
+                })
+                .build(),
+        )
+        .on_window_event(|window, event| {
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                if window.label() == "main" {
+                    api.prevent_close();
+                    let _ = window.hide();
+                }
+            }
+        })
         .setup(move |app| {
+            // --- System tray ---
+            let show_editor = MenuItem::with_id(app, "show_editor", "Show Editor", true, None::<&str>)?;
+            let show_overlay = MenuItem::with_id(app, "show_overlay", "Show Overlay", true, None::<&str>)?;
+            let quit = MenuItem::with_id(app, "quit", "Quit Tangent", true, None::<&str>)?;
+            let menu = Menu::with_items(app, &[&show_editor, &show_overlay, &quit])?;
+
+            let _tray = TrayIconBuilder::new()
+                .icon(Image::from_bytes(include_bytes!("../icons/32x32.png"))?)
+                .tooltip("Tangent — Disconnected")
+                .menu(&menu)
+                .show_menu_on_left_click(false)
+                .on_menu_event(|app, event| match event.id.as_ref() {
+                    "show_editor" => {
+                        if let Some(w) = app.get_webview_window("main") {
+                            let _ = w.show();
+                            let _ = w.unminimize();
+                            let _ = w.set_focus();
+                        }
+                    }
+                    "show_overlay" => {
+                        toggle_overlay(app);
+                    }
+                    "quit" => {
+                        app.exit(0);
+                    }
+                    _ => {}
+                })
+                .on_tray_icon_event(|tray, event| {
+                    if let TrayIconEvent::Click {
+                        button: MouseButton::Left,
+                        button_state: MouseButtonState::Up,
+                        ..
+                    } = event
+                    {
+                        let app = tray.app_handle();
+                        if let Some(w) = app.get_webview_window("main") {
+                            let _ = w.show();
+                            let _ = w.unminimize();
+                            let _ = w.set_focus();
+                        }
+                    }
+                })
+                .build(app)?;
+
+            // --- Global shortcut ---
+            let shortcut = Shortcut::new(
+                Some(Modifiers::CONTROL | Modifiers::SHIFT),
+                Code::KeyT,
+            );
+            app.global_shortcut().register(shortcut)?;
+            log::info!("Registered global shortcut: Ctrl+Shift+T");
+
+            // --- Engine loop (existing code) ---
             let app_handle = app.handle().clone();
-            // HID disabled by default in dev (needs root for uinput)
             let hid_enabled = std::env::var("TANGENT_HID").unwrap_or_default() == "1";
 
             tauri::async_runtime::spawn(async move {
                 engine::processor::run_engine_loop(app_handle, rx, hid_enabled).await;
             });
 
-            // Spawn the notification forwarder for ZMK Studio events.
+            // --- Notification forwarder (existing code) ---
             let app_handle_studio = app.handle().clone();
             spawn_notification_forwarder(app_handle_studio, studio_arc);
 

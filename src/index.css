@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ */
+/* Fonts                                                              */
+/* ------------------------------------------------------------------ */
+
 @font-face {
   font-family: 'Inter';
   src: url('./assets/fonts/Inter-Variable.woff2') format('woff2');
@@ -32,17 +38,171 @@
   font-display: swap;
 }
 
+/* ------------------------------------------------------------------ */
+/* Design tokens (light mode defaults)                                */
+/* ------------------------------------------------------------------ */
+
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'LilexNerdFont Mono';
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'LilexNerdFont Mono', ui-monospace, monospace;
+
+  /* Surfaces */
+  --color-surface-base: #ffffff;
+  --color-surface-raised: #f8f8f8;
+  --color-surface-overlay: rgba(255, 255, 255, 0.92);
+  --color-surface-inset: #f0f0f0;
+
+  /* Text */
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #6b6b6b;
+  --color-text-tertiary: #9a9a9a;
+  --color-text-inverted: #ffffff;
+
+  /* Borders */
+  --color-border-default: #e5e5e5;
+  --color-border-subtle: #f0f0f0;
+  --color-border-strong: #d4d4d4;
+
+  /* Accent */
+  --color-accent: #6366f1;
+  --color-accent-soft: rgba(99, 102, 241, 0.08);
+  --color-accent-text: #4f46e5;
+
+  /* Status */
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-danger-soft: rgba(239, 68, 68, 0.06);
 }
 
-/* #root {
+/* ------------------------------------------------------------------ */
+/* Dark mode overrides                                                */
+/* ------------------------------------------------------------------ */
 
-} */
+.dark {
+  --color-surface-base: #141414;
+  --color-surface-raised: #1e1e1e;
+  --color-surface-overlay: rgba(20, 20, 20, 0.92);
+  --color-surface-inset: #0f0f0f;
+
+  --color-text-primary: #e5e5e5;
+  --color-text-secondary: #8a8a8a;
+  --color-text-tertiary: #5a5a5a;
+  --color-text-inverted: #141414;
+
+  --color-border-default: #2a2a2a;
+  --color-border-subtle: #1f1f1f;
+  --color-border-strong: #3a3a3a;
+
+  --color-accent: #818cf8;
+  --color-accent-soft: rgba(129, 140, 248, 0.08);
+  --color-accent-text: #a5b4fc;
+
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --color-danger-soft: rgba(248, 113, 113, 0.06);
+}
+
+/* ------------------------------------------------------------------ */
+/* Keyboard key tokens                                                */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --key-alpha-bg: #f5f5f5;
+  --key-alpha-border: #e0e0e0;
+  --key-alpha-text: #1a1a1a;
+  --key-alpha-sub: #888888;
+
+  --key-mod-bg: rgba(99, 102, 241, 0.06);
+  --key-mod-border: rgba(99, 102, 241, 0.18);
+  --key-mod-text: #4f46e5;
+  --key-mod-sub: rgba(99, 102, 241, 0.5);
+
+  --key-layer-bg: rgba(217, 119, 6, 0.06);
+  --key-layer-border: rgba(217, 119, 6, 0.18);
+  --key-layer-text: #b45309;
+  --key-layer-sub: rgba(217, 119, 6, 0.5);
+
+  --key-transparent-bg: #fafafa;
+  --key-transparent-border: #f0f0f0;
+  --key-transparent-text: #d4d4d4;
+  --key-transparent-sub: #e5e5e5;
+
+  --key-none-bg: #fafafa;
+  --key-none-border: #f5f5f5;
+  --key-none-text: #e5e5e5;
+  --key-none-sub: #f0f0f0;
+
+  --key-special-bg: rgba(139, 92, 246, 0.06);
+  --key-special-border: rgba(139, 92, 246, 0.18);
+  --key-special-text: #7c3aed;
+  --key-special-sub: rgba(139, 92, 246, 0.5);
+
+  --key-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.06), inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+  --key-pressed-ring: rgba(99, 102, 241, 0.5);
+}
+
+.dark {
+  --key-alpha-bg: #1e1e1e;
+  --key-alpha-border: #333333;
+  --key-alpha-text: #e5e5e5;
+  --key-alpha-sub: #777777;
+
+  --key-mod-bg: rgba(129, 140, 248, 0.08);
+  --key-mod-border: rgba(129, 140, 248, 0.2);
+  --key-mod-text: #a5b4fc;
+  --key-mod-sub: rgba(129, 140, 248, 0.5);
+
+  --key-layer-bg: rgba(251, 191, 36, 0.08);
+  --key-layer-border: rgba(251, 191, 36, 0.2);
+  --key-layer-text: #fbbf24;
+  --key-layer-sub: rgba(251, 191, 36, 0.5);
+
+  --key-transparent-bg: #181818;
+  --key-transparent-border: #222222;
+  --key-transparent-text: #3a3a3a;
+  --key-transparent-sub: #333333;
+
+  --key-none-bg: #141414;
+  --key-none-border: #1a1a1a;
+  --key-none-text: #2a2a2a;
+  --key-none-sub: #222222;
+
+  --key-special-bg: rgba(167, 139, 250, 0.08);
+  --key-special-border: rgba(167, 139, 250, 0.2);
+  --key-special-text: #a78bfa;
+  --key-special-sub: rgba(167, 139, 250, 0.5);
+
+  --key-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
+  --key-pressed-ring: rgba(129, 140, 248, 0.6);
+}
+
+/* ------------------------------------------------------------------ */
+/* Global styles                                                      */
+/* ------------------------------------------------------------------ */
 
 body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: transparent;
+}
+
+::selection {
+  background: var(--color-accent-soft);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
 }

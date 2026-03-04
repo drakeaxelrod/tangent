@@ -6,3 +6,5 @@ export GDK_BACKEND := "x11"
 dev:
   pnpm tauri dev
 
+check:
+  cd src-tauri && cargo check

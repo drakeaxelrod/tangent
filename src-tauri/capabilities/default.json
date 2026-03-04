@@ -1,12 +1,13 @@
 {
   "identifier": "default",
   "description": "Default capability for Tangent",
-  "windows": ["main"],
+  "windows": ["main", "overlay"],
   "permissions": [
     "core:default",
     "core:event:default",
     "core:event:allow-listen",
     "core:event:allow-emit",
+    "core:window:default",
     "core:window:allow-close",
     "core:window:allow-minimize",
     "core:window:allow-maximize",
@@ -18,6 +19,12 @@
     "core:window:allow-set-size",
     "core:window:allow-set-position",
     "core:window:allow-scale-factor",
-    "core:webview:allow-set-webview-zoom"
+    "core:window:allow-show",
+    "core:window:allow-hide",
+    "core:window:allow-set-focus",
+    "core:webview:allow-set-webview-zoom",
+    "global-shortcut:allow-register",
+    "global-shortcut:allow-unregister",
+    "global-shortcut:allow-is-registered"
   ]
 }
